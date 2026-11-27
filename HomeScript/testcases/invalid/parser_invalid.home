@@ -1,0 +1,3 @@
+int speed = 40
+print(speed);
+

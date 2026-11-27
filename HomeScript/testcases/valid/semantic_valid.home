@@ -1,0 +1,32 @@
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+
+    int cooling = 24;
+
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+
+    turn_on(room_ac);
+    set_temp(room_ac, cooling);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);

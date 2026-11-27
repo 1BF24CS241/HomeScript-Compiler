@@ -1,0 +1,130 @@
+
+========================================
+Testing: testcases/valid/lexer_valid.home
+========================================
+
+Source Program:
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+print(speed);
+
+Generated Tokens:
+
+DEVICE             device               Line: 1    Column: 1
+LIGHT              light                Line: 1    Column: 8
+IDENTIFIER         room_light           Line: 1    Column: 14
+SEMICOLON          ;                    Line: 1    Column: 24
+DEVICE             device               Line: 2    Column: 1
+FAN                fan                  Line: 2    Column: 8
+IDENTIFIER         room_fan             Line: 2    Column: 12
+SEMICOLON          ;                    Line: 2    Column: 20
+DEVICE             device               Line: 3    Column: 1
+AC                 ac                   Line: 3    Column: 8
+IDENTIFIER         room_ac              Line: 3    Column: 11
+SEMICOLON          ;                    Line: 3    Column: 18
+INT                int                  Line: 5    Column: 1
+IDENTIFIER         temperature          Line: 5    Column: 5
+ASSIGN             =                    Line: 5    Column: 17
+INT_LITERAL        32                   Line: 5    Column: 19
+SEMICOLON          ;                    Line: 5    Column: 21
+INT                int                  Line: 6    Column: 1
+IDENTIFIER         speed                Line: 6    Column: 5
+ASSIGN             =                    Line: 6    Column: 11
+INT_LITERAL        20                   Line: 6    Column: 13
+MULTIPLY           *                    Line: 6    Column: 16
+INT_LITERAL        2                    Line: 6    Column: 18
+SEMICOLON          ;                    Line: 6    Column: 19
+FLOAT              float                Line: 7    Column: 1
+IDENTIFIER         humidity             Line: 7    Column: 7
+ASSIGN             =                    Line: 7    Column: 16
+FLOAT_LITERAL      65.5                 Line: 7    Column: 18
+SEMICOLON          ;                    Line: 7    Column: 22
+BOOL               bool                 Line: 8    Column: 1
+IDENTIFIER         motion               Line: 8    Column: 6
+ASSIGN             =                    Line: 8    Column: 13
+TRUE               true                 Line: 8    Column: 15
+SEMICOLON          ;                    Line: 8    Column: 19
+IF                 if                   Line: 10   Column: 1
+LEFT_PAREN         (                    Line: 10   Column: 4
+IDENTIFIER         temperature          Line: 10   Column: 5
+GREATER_THAN       >                    Line: 10   Column: 17
+INT_LITERAL        30                   Line: 10   Column: 19
+RIGHT_PAREN        )                    Line: 10   Column: 21
+LEFT_BRACE         {                    Line: 10   Column: 23
+TURN_ON            turn_on              Line: 11   Column: 5
+LEFT_PAREN         (                    Line: 11   Column: 12
+IDENTIFIER         room_fan             Line: 11   Column: 13
+RIGHT_PAREN        )                    Line: 11   Column: 21
+SEMICOLON          ;                    Line: 11   Column: 22
+SET_SPEED          set_speed            Line: 12   Column: 5
+LEFT_PAREN         (                    Line: 12   Column: 14
+IDENTIFIER         room_fan             Line: 12   Column: 15
+COMMA              ,                    Line: 12   Column: 23
+IDENTIFIER         speed                Line: 12   Column: 25
+RIGHT_PAREN        )                    Line: 12   Column: 30
+SEMICOLON          ;                    Line: 12   Column: 31
+TURN_ON            turn_on              Line: 13   Column: 5
+LEFT_PAREN         (                    Line: 13   Column: 12
+IDENTIFIER         room_ac              Line: 13   Column: 13
+RIGHT_PAREN        )                    Line: 13   Column: 20
+SEMICOLON          ;                    Line: 13   Column: 21
+SET_TEMP           set_temp             Line: 14   Column: 5
+LEFT_PAREN         (                    Line: 14   Column: 13
+IDENTIFIER         room_ac              Line: 14   Column: 14
+COMMA              ,                    Line: 14   Column: 21
+INT_LITERAL        24                   Line: 14   Column: 23
+RIGHT_PAREN        )                    Line: 14   Column: 25
+SEMICOLON          ;                    Line: 14   Column: 26
+RIGHT_BRACE        }                    Line: 15   Column: 1
+IF                 if                   Line: 17   Column: 1
+LEFT_PAREN         (                    Line: 17   Column: 4
+IDENTIFIER         motion               Line: 17   Column: 5
+EQUAL              ==                   Line: 17   Column: 12
+TRUE               true                 Line: 17   Column: 15
+RIGHT_PAREN        )                    Line: 17   Column: 19
+LEFT_BRACE         {                    Line: 17   Column: 21
+TURN_ON            turn_on              Line: 18   Column: 5
+LEFT_PAREN         (                    Line: 18   Column: 12
+IDENTIFIER         room_light           Line: 18   Column: 13
+RIGHT_PAREN        )                    Line: 18   Column: 23
+SEMICOLON          ;                    Line: 18   Column: 24
+RIGHT_BRACE        }                    Line: 19   Column: 1
+PRINT              print                Line: 21   Column: 1
+LEFT_PAREN         (                    Line: 21   Column: 6
+IDENTIFIER         speed                Line: 21   Column: 7
+RIGHT_PAREN        )                    Line: 21   Column: 12
+SEMICOLON          ;                    Line: 21   Column: 13
+EOF                                     Line: 21   Column: 14
+
+Lexical Analysis Successful
+Total Tokens: 84
+
+========================================
+Testing: testcases/invalid/lexer_invalid.home
+========================================
+
+Source Program:
+int temperature = 32;
+int speed = 20 @ 2;
+print(speed);
+
+Lexical Error at Line 2, Column 16: Invalid character: @
+Lexical Analysis Failed

@@ -1,0 +1,4 @@
+int temperature = 32;
+int temperature = 40;
+
+print(temperature);

@@ -1,0 +1,25 @@
+device light hall_light;
+device fan hall_fan;
+device ac hall_ac;
+
+int x = 5;
+float temperature = 23.5;
+bool motion = true;
+
+if (motion) {
+    int x = 8;
+    print(x);
+
+    turn_on(hall_fan);
+    set_speed(hall_fan, 75);
+
+    turn_on(hall_ac);
+    set_temp(hall_ac, 18);
+}
+
+turn_off(hall_light);
+
+print(x);
+print(temperature);
+print(false && (10 / 0 > 1));
+print(true || (10 / 0 > 1));

@@ -1,0 +1,4 @@
+device fan room_fan;
+
+turn_on(room_fan);
+set_speed(room_fan, 150);

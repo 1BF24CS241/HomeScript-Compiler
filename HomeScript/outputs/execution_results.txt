@@ -1,0 +1,390 @@
+
+========================================
+Testing: testcases/valid/lexer_valid.home
+========================================
+
+SOURCE PROGRAM
+
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+print(speed);
+
+UNOPTIMIZED EXECUTION
+
+PROGRAM OUTPUT
+----------------------------------------
+40
+
+SMART HOME DEVICE STATUS
+----------------------------------------
+Device: room_light
+Type: light
+Status: ON
+
+Device: room_fan
+Type: fan
+Status: ON
+Speed: 40%
+
+Device: room_ac
+Type: ac
+Status: ON
+Temperature: 24 C
+
+Executed Instructions: 39
+Program Execution Successful
+
+OPTIMIZED EXECUTION
+
+PROGRAM OUTPUT
+----------------------------------------
+40
+
+SMART HOME DEVICE STATUS
+----------------------------------------
+Device: room_light
+Type: light
+Status: ON
+
+Device: room_fan
+Type: fan
+Status: ON
+Speed: 40%
+
+Device: room_ac
+Type: ac
+Status: ON
+Temperature: 24 C
+
+Executed Instructions: 35
+Program Execution Successful
+
+EXECUTION COMPARISON
+Expected Output: [40]
+Actual Output: [40]
+Output Equivalence: PASS
+Device Equivalence: PASS
+Memory Equivalence: PASS
+Expected Output Validation: PASS
+Device State Validation: PASS
+Original Target Instructions: 39
+Optimized Target Instructions: 35
+Original Executed Instructions: 39
+Optimized Executed Instructions: 35
+
+Test Status: PASS
+
+========================================
+Testing: testcases/valid/parser_valid.home
+========================================
+
+SOURCE PROGRAM
+
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+else {
+    turn_off(room_fan);
+    turn_off(room_ac);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);
+
+
+UNOPTIMIZED EXECUTION
+
+PROGRAM OUTPUT
+----------------------------------------
+40
+3
+
+SMART HOME DEVICE STATUS
+----------------------------------------
+Device: room_light
+Type: light
+Status: ON
+
+Device: room_fan
+Type: fan
+Status: ON
+Speed: 40%
+
+Device: room_ac
+Type: ac
+Status: ON
+Temperature: 24 C
+
+Executed Instructions: 94
+Program Execution Successful
+
+OPTIMIZED EXECUTION
+
+PROGRAM OUTPUT
+----------------------------------------
+40
+3
+
+SMART HOME DEVICE STATUS
+----------------------------------------
+Device: room_light
+Type: light
+Status: ON
+
+Device: room_fan
+Type: fan
+Status: ON
+Speed: 40%
+
+Device: room_ac
+Type: ac
+Status: ON
+Temperature: 24 C
+
+Executed Instructions: 90
+Program Execution Successful
+
+EXECUTION COMPARISON
+Expected Output: [40, 3]
+Actual Output: [40, 3]
+Output Equivalence: PASS
+Device Equivalence: PASS
+Memory Equivalence: PASS
+Expected Output Validation: PASS
+Device State Validation: PASS
+Original Target Instructions: 62
+Optimized Target Instructions: 58
+Original Executed Instructions: 94
+Optimized Executed Instructions: 90
+
+Test Status: PASS
+
+========================================
+Testing: testcases/valid/semantic_valid.home
+========================================
+
+SOURCE PROGRAM
+
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+
+    int cooling = 24;
+
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+
+    turn_on(room_ac);
+    set_temp(room_ac, cooling);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);
+
+UNOPTIMIZED EXECUTION
+
+PROGRAM OUTPUT
+----------------------------------------
+40
+3
+
+SMART HOME DEVICE STATUS
+----------------------------------------
+Device: room_light
+Type: light
+Status: ON
+
+Device: room_fan
+Type: fan
+Status: ON
+Speed: 40%
+
+Device: room_ac
+Type: ac
+Status: ON
+Temperature: 24 C
+
+Executed Instructions: 95
+Program Execution Successful
+
+OPTIMIZED EXECUTION
+
+PROGRAM OUTPUT
+----------------------------------------
+40
+3
+
+SMART HOME DEVICE STATUS
+----------------------------------------
+Device: room_light
+Type: light
+Status: ON
+
+Device: room_fan
+Type: fan
+Status: ON
+Speed: 40%
+
+Device: room_ac
+Type: ac
+Status: ON
+Temperature: 24 C
+
+Executed Instructions: 91
+Program Execution Successful
+
+EXECUTION COMPARISON
+Expected Output: [40, 3]
+Actual Output: [40, 3]
+Output Equivalence: PASS
+Device Equivalence: PASS
+Memory Equivalence: PASS
+Expected Output Validation: PASS
+Device State Validation: PASS
+Original Target Instructions: 60
+Optimized Target Instructions: 56
+Original Executed Instructions: 95
+Optimized Executed Instructions: 91
+
+Test Status: PASS
+
+========================================
+Testing: testcases/valid/optimizer_valid.home
+========================================
+
+SOURCE PROGRAM
+
+
+// Constant Folding
+
+int speed = 20 * 2;
+
+// Constant Propagation
+
+int increased_speed = speed + 2;
+
+// Algebraic Simplification
+
+int input_speed = 0;
+
+read(input_speed);
+
+int result1 = input_speed + 0;
+int result2 = input_speed * 1;
+int result3 = input_speed / 1;
+
+print(speed);
+print(increased_speed);
+print(result1);
+print(result2);
+print(result3);
+
+
+UNOPTIMIZED EXECUTION
+
+PROGRAM OUTPUT
+----------------------------------------
+40
+42
+55
+55
+55
+
+SMART HOME DEVICE STATUS
+----------------------------------------
+Executed Instructions: 45
+Program Execution Successful
+
+OPTIMIZED EXECUTION
+
+PROGRAM OUTPUT
+----------------------------------------
+40
+42
+55
+55
+55
+
+SMART HOME DEVICE STATUS
+----------------------------------------
+Executed Instructions: 35
+Program Execution Successful
+
+EXECUTION COMPARISON
+Expected Output: [40, 42, 55, 55, 55]
+Actual Output: [40, 42, 55, 55, 55]
+Output Equivalence: PASS
+Device Equivalence: PASS
+Memory Equivalence: PASS
+Expected Output Validation: PASS
+Device State Validation: PASS
+Original Target Instructions: 45
+Optimized Target Instructions: 35
+Original Executed Instructions: 45
+Optimized Executed Instructions: 35
+
+Test Status: PASS
+
+========================================
+VIRTUAL MACHINE TEST SUMMARY
+========================================
+Total Test Cases: 4
+Passed: 4
+Failed: 0

@@ -1,0 +1,7 @@
+bool motion = true;
+
+if (motion == true) {
+    int speed = 40;
+}
+
+print(speed);

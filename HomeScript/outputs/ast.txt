@@ -1,0 +1,150 @@
+
+========================================
+Testing: testcases/valid/parser_valid.home
+========================================
+
+Source Program:
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+else {
+    turn_off(room_fan);
+    turn_off(room_ac);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);
+
+
+Generated AST:
+
+└── PROGRAM: HomeScript
+    ├── DEVICE_DECLARATION: device
+    │   ├── DEVICE_TYPE: light
+    │   └── IDENTIFIER: room_light
+    ├── DEVICE_DECLARATION: device
+    │   ├── DEVICE_TYPE: fan
+    │   └── IDENTIFIER: room_fan
+    ├── DEVICE_DECLARATION: device
+    │   ├── DEVICE_TYPE: ac
+    │   └── IDENTIFIER: room_ac
+    ├── VARIABLE_DECLARATION: int
+    │   ├── DATA_TYPE: int
+    │   ├── IDENTIFIER: temperature
+    │   └── INT_LITERAL: 32
+    ├── VARIABLE_DECLARATION: int
+    │   ├── DATA_TYPE: int
+    │   ├── IDENTIFIER: speed
+    │   └── BINARY_EXPRESSION: *
+    │       ├── INT_LITERAL: 20
+    │       └── INT_LITERAL: 2
+    ├── VARIABLE_DECLARATION: float
+    │   ├── DATA_TYPE: float
+    │   ├── IDENTIFIER: humidity
+    │   └── FLOAT_LITERAL: 65.5
+    ├── VARIABLE_DECLARATION: bool
+    │   ├── DATA_TYPE: bool
+    │   ├── IDENTIFIER: motion
+    │   └── BOOL_LITERAL: true
+    ├── IF_STATEMENT: if
+    │   ├── BINARY_EXPRESSION: >
+    │   │   ├── IDENTIFIER: temperature
+    │   │   └── INT_LITERAL: 30
+    │   ├── BLOCK: {
+    │   │   ├── TURN_ON: turn_on
+    │   │   │   └── IDENTIFIER: room_fan
+    │   │   ├── SET_SPEED: set_speed
+    │   │   │   ├── IDENTIFIER: room_fan
+    │   │   │   └── IDENTIFIER: speed
+    │   │   ├── TURN_ON: turn_on
+    │   │   │   └── IDENTIFIER: room_ac
+    │   │   └── SET_TEMP: set_temp
+    │   │       ├── IDENTIFIER: room_ac
+    │   │       └── INT_LITERAL: 24
+    │   └── BLOCK: {
+    │       ├── TURN_OFF: turn_off
+    │       │   └── IDENTIFIER: room_fan
+    │       └── TURN_OFF: turn_off
+    │           └── IDENTIFIER: room_ac
+    ├── IF_STATEMENT: if
+    │   ├── BINARY_EXPRESSION: ==
+    │   │   ├── IDENTIFIER: motion
+    │   │   └── BOOL_LITERAL: true
+    │   └── BLOCK: {
+    │       └── TURN_ON: turn_on
+    │           └── IDENTIFIER: room_light
+    ├── VARIABLE_DECLARATION: int
+    │   ├── DATA_TYPE: int
+    │   ├── IDENTIFIER: counter
+    │   └── INT_LITERAL: 0
+    ├── WHILE_STATEMENT: while
+    │   ├── BINARY_EXPRESSION: <
+    │   │   ├── IDENTIFIER: counter
+    │   │   └── INT_LITERAL: 3
+    │   └── BLOCK: {
+    │       └── ASSIGNMENT: =
+    │           ├── IDENTIFIER: counter
+    │           └── BINARY_EXPRESSION: +
+    │               ├── IDENTIFIER: counter
+    │               └── INT_LITERAL: 1
+    ├── PRINT_STATEMENT: print
+    │   └── IDENTIFIER: speed
+    └── PRINT_STATEMENT: print
+        └── IDENTIFIER: counter
+
+Syntax Analysis Successful
+Test Status: PASS
+
+========================================
+Testing: testcases/invalid/parser_invalid.home
+========================================
+
+Source Program:
+int speed = 40
+print(speed);
+
+
+
+Syntax Error at Line 2, Column 1: Expected ';' after variable declaration. Found: 'print'
+Compilation Failed
+Test Status: PASS
+
+========================================
+Testing: testcases/invalid/lexer_invalid.home
+========================================
+
+Source Program:
+int temperature = 32;
+int speed = 20 @ 2;
+print(speed);
+
+Lexical Error at Line 2, Column 16: Invalid character: @
+Compilation Failed
+Test Status: PASS
+
+========================================
+Total Test Cases: 3
+Passed: 3
+Failed: 0

@@ -1,0 +1,21 @@
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+print(speed);

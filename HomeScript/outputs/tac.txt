@@ -1,0 +1,278 @@
+
+========================================
+Testing: testcases/valid/lexer_valid.home
+========================================
+
+Source Program:
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+print(speed);
+
+Lexical Analysis Successful
+Syntax Analysis Successful
+Semantic Analysis Successful
+
+SYMBOL TABLE
+------------------------------------------------------------------------------------
+Name               Type       Kind         Scope    Scope ID   Address    Line  
+------------------------------------------------------------------------------------
+room_light         light      DEVICE       0        0          M0         1     
+room_fan           fan        DEVICE       0        0          M1         2     
+room_ac            ac         DEVICE       0        0          M2         3     
+temperature        int        VARIABLE     0        0          M3         5     
+speed              int        VARIABLE     0        0          M4         6     
+humidity           float      VARIABLE     0        0          M5         7     
+motion             bool       VARIABLE     0        0          M6         8     
+------------------------------------------------------------------------------------
+Total Symbols: 7
+
+THREE-ADDRESS CODE (TAC)
+----------------------------------------
+001   M0 = DEVICE light room_light
+002   M1 = DEVICE fan room_fan
+003   M2 = DEVICE ac room_ac
+004   M3 = 32
+005   t0 = 20 * 2
+006   M4 = t0
+007   M5 = 65.5
+008   M6 = true
+009   t1 = M3 > 30
+010   ifFalse t1 goto L0
+011   turn_on M1
+012   set_speed M1, M4
+013   turn_on M2
+014   set_temp M2, 24
+015   L0:
+016   t2 = M6 == true
+017   ifFalse t2 goto L1
+018   turn_on M0
+019   L1:
+020   print M4
+----------------------------------------
+Total Instructions: 20
+
+Intermediate Code Generation Successful
+Generated Instructions: 20
+Test Status: PASS
+
+========================================
+Testing: testcases/valid/parser_valid.home
+========================================
+
+Source Program:
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+else {
+    turn_off(room_fan);
+    turn_off(room_ac);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);
+
+
+Lexical Analysis Successful
+Syntax Analysis Successful
+Semantic Analysis Successful
+
+SYMBOL TABLE
+------------------------------------------------------------------------------------
+Name               Type       Kind         Scope    Scope ID   Address    Line  
+------------------------------------------------------------------------------------
+room_light         light      DEVICE       0        0          M0         1     
+room_fan           fan        DEVICE       0        0          M1         2     
+room_ac            ac         DEVICE       0        0          M2         3     
+temperature        int        VARIABLE     0        0          M3         5     
+speed              int        VARIABLE     0        0          M4         6     
+humidity           float      VARIABLE     0        0          M5         7     
+motion             bool       VARIABLE     0        0          M6         8     
+counter            int        VARIABLE     0        0          M7         25    
+------------------------------------------------------------------------------------
+Total Symbols: 8
+
+THREE-ADDRESS CODE (TAC)
+----------------------------------------
+001   M0 = DEVICE light room_light
+002   M1 = DEVICE fan room_fan
+003   M2 = DEVICE ac room_ac
+004   M3 = 32
+005   t0 = 20 * 2
+006   M4 = t0
+007   M5 = 65.5
+008   M6 = true
+009   t1 = M3 > 30
+010   ifFalse t1 goto L0
+011   turn_on M1
+012   set_speed M1, M4
+013   turn_on M2
+014   set_temp M2, 24
+015   goto L1
+016   L0:
+017   turn_off M1
+018   turn_off M2
+019   L1:
+020   t2 = M6 == true
+021   ifFalse t2 goto L2
+022   turn_on M0
+023   L2:
+024   M7 = 0
+025   L3:
+026   t3 = M7 < 3
+027   ifFalse t3 goto L4
+028   t4 = M7 + 1
+029   M7 = t4
+030   goto L3
+031   L4:
+032   print M4
+033   print M7
+----------------------------------------
+Total Instructions: 33
+
+Intermediate Code Generation Successful
+Generated Instructions: 33
+Test Status: PASS
+
+========================================
+Testing: testcases/valid/semantic_valid.home
+========================================
+
+Source Program:
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+
+    int cooling = 24;
+
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+
+    turn_on(room_ac);
+    set_temp(room_ac, cooling);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);
+
+Lexical Analysis Successful
+Syntax Analysis Successful
+Semantic Analysis Successful
+
+SYMBOL TABLE
+------------------------------------------------------------------------------------
+Name               Type       Kind         Scope    Scope ID   Address    Line  
+------------------------------------------------------------------------------------
+room_light         light      DEVICE       0        0          M0         1     
+room_fan           fan        DEVICE       0        0          M1         2     
+room_ac            ac         DEVICE       0        0          M2         3     
+temperature        int        VARIABLE     0        0          M3         5     
+speed              int        VARIABLE     0        0          M4         6     
+humidity           float      VARIABLE     0        0          M5         7     
+motion             bool       VARIABLE     0        0          M6         8     
+cooling            int        VARIABLE     1        1          M7         12    
+counter            int        VARIABLE     0        0          M8         25    
+------------------------------------------------------------------------------------
+Total Symbols: 9
+
+THREE-ADDRESS CODE (TAC)
+----------------------------------------
+001   M0 = DEVICE light room_light
+002   M1 = DEVICE fan room_fan
+003   M2 = DEVICE ac room_ac
+004   M3 = 32
+005   t0 = 20 * 2
+006   M4 = t0
+007   M5 = 65.5
+008   M6 = true
+009   t1 = M3 > 30
+010   ifFalse t1 goto L0
+011   M7 = 24
+012   turn_on M1
+013   set_speed M1, M4
+014   turn_on M2
+015   set_temp M2, M7
+016   L0:
+017   t2 = M6 == true
+018   ifFalse t2 goto L1
+019   turn_on M0
+020   L1:
+021   M8 = 0
+022   L2:
+023   t3 = M8 < 3
+024   ifFalse t3 goto L3
+025   t4 = M8 + 1
+026   M8 = t4
+027   goto L2
+028   L3:
+029   print M4
+030   print M8
+----------------------------------------
+Total Instructions: 30
+
+Intermediate Code Generation Successful
+Generated Instructions: 30
+Test Status: PASS
+
+========================================
+TAC GENERATION TEST SUMMARY
+========================================
+Total Test Cases: 3
+Passed: 3
+Failed: 0

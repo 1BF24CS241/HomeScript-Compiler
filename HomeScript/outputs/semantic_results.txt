@@ -1,0 +1,138 @@
+
+========================================
+Testing: testcases/valid/semantic_valid.home
+========================================
+
+Source Program:
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+
+    int cooling = 24;
+
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+
+    turn_on(room_ac);
+    set_temp(room_ac, cooling);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);
+
+Lexical Analysis Successful
+Syntax Analysis Successful
+Semantic Analysis Successful
+
+SYMBOL TABLE
+------------------------------------------------------------------------------------
+Name               Type       Kind         Scope    Scope ID   Address    Line  
+------------------------------------------------------------------------------------
+room_light         light      DEVICE       0        0          M0         1     
+room_fan           fan        DEVICE       0        0          M1         2     
+room_ac            ac         DEVICE       0        0          M2         3     
+temperature        int        VARIABLE     0        0          M3         5     
+speed              int        VARIABLE     0        0          M4         6     
+humidity           float      VARIABLE     0        0          M5         7     
+motion             bool       VARIABLE     0        0          M6         8     
+cooling            int        VARIABLE     1        1          M7         12    
+counter            int        VARIABLE     0        0          M8         25    
+------------------------------------------------------------------------------------
+Total Symbols: 9
+Test Status: PASS
+
+========================================
+Testing: testcases/invalid/semantic_invalid_type.home
+========================================
+
+Source Program:
+int speed = true;
+print(speed);
+
+
+Semantic Error at Line 1, Column 13: Type mismatch: cannot assign bool to int
+Compilation Failed
+Test Status: PASS
+
+========================================
+Testing: testcases/invalid/semantic_invalid_scope.home
+========================================
+
+Source Program:
+bool motion = true;
+
+if (motion == true) {
+    int speed = 40;
+}
+
+print(speed);
+
+Semantic Error at Line 7, Column 7: Undeclared identifier 'speed'
+Compilation Failed
+Test Status: PASS
+
+========================================
+Testing: testcases/invalid/semantic_invalid_device.home
+========================================
+
+Source Program:
+device light room_light;
+
+turn_on(room_light);
+set_speed(room_light, 40);
+
+Semantic Error at Line 4, Column 11: set_speed requires a fan device
+Compilation Failed
+Test Status: PASS
+
+========================================
+Testing: testcases/invalid/semantic_invalid_duplicate.home
+========================================
+
+Source Program:
+int temperature = 32;
+int temperature = 40;
+
+print(temperature);
+
+Semantic Error at Line 2, Column 5: Duplicate declaration of 'temperature'
+Compilation Failed
+Test Status: PASS
+
+========================================
+Testing: testcases/invalid/semantic_invalid_range.home
+========================================
+
+Source Program:
+device fan room_fan;
+
+turn_on(room_fan);
+set_speed(room_fan, 150);
+
+Semantic Error at Line 4, Column 21: set_speed value must be between 0 and 100
+Compilation Failed
+Test Status: PASS
+
+========================================
+SEMANTIC ANALYSIS TEST SUMMARY
+========================================
+Total Test Cases: 6
+Passed: 6
+Failed: 0

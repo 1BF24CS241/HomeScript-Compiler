@@ -1,0 +1,18 @@
+
+Program: testcases/valid/semantic_valid.home
+
+SYMBOL TABLE
+------------------------------------------------------------------------------------
+Name               Type       Kind         Scope    Scope ID   Address    Line  
+------------------------------------------------------------------------------------
+room_light         light      DEVICE       0        0          M0         1     
+room_fan           fan        DEVICE       0        0          M1         2     
+room_ac            ac         DEVICE       0        0          M2         3     
+temperature        int        VARIABLE     0        0          M3         5     
+speed              int        VARIABLE     0        0          M4         6     
+humidity           float      VARIABLE     0        0          M5         7     
+motion             bool       VARIABLE     0        0          M6         8     
+cooling            int        VARIABLE     1        1          M7         12    
+counter            int        VARIABLE     0        0          M8         25    
+------------------------------------------------------------------------------------
+Total Symbols: 9

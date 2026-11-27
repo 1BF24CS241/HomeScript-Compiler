@@ -1,0 +1,24 @@
+
+// Constant Folding
+
+int speed = 20 * 2;
+
+// Constant Propagation
+
+int increased_speed = speed + 2;
+
+// Algebraic Simplification
+
+int input_speed = 0;
+
+read(input_speed);
+
+int result1 = input_speed + 0;
+int result2 = input_speed * 1;
+int result3 = input_speed / 1;
+
+print(speed);
+print(increased_speed);
+print(result1);
+print(result2);
+print(result3);

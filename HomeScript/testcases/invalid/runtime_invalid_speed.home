@@ -1,0 +1,7 @@
+device fan room_fan;
+
+int speed = 0;
+read(speed);
+
+turn_on(room_fan);
+set_speed(room_fan, speed);

@@ -1,0 +1,3 @@
+int temperature = 32;
+int speed = 20 @ 2;
+print(speed);

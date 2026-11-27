@@ -1,0 +1,4 @@
+device light room_light;
+
+turn_on(room_light);
+set_speed(room_light, 40);

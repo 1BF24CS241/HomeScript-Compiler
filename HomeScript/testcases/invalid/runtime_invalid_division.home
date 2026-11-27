@@ -1,0 +1,8 @@
+int numerator = 100;
+int denominator = 1;
+
+read(denominator);
+
+int result = numerator / denominator;
+
+print(result);

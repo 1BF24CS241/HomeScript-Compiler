@@ -1,0 +1,478 @@
+HOMESCRIPT - FINAL COMPILER TEST REPORT
+
+========================================
+Test Case: 1
+File: testcases/valid/lexer_valid.home
+Input Values: []
+
+SOURCE PROGRAM
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+print(speed);
+
+Expected Output: [40]
+Expected Devices: {room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24]}
+
+Unoptimized Execution:
+Output: [40]
+Devices: {room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24]}
+Executed Instructions: 39
+
+Optimized Execution:
+Output: [40]
+Devices: {room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24]}
+Executed Instructions: 35
+Original Validation: PASS
+Optimized Validation: PASS
+Execution Equivalence: PASS
+
+Test Status: PASS
+
+========================================
+Test Case: 2
+File: testcases/valid/parser_valid.home
+Input Values: []
+
+SOURCE PROGRAM
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+    turn_on(room_ac);
+    set_temp(room_ac, 24);
+}
+else {
+    turn_off(room_fan);
+    turn_off(room_ac);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);
+
+
+Expected Output: [40, 3]
+Expected Devices: {room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24]}
+
+Unoptimized Execution:
+Output: [40, 3]
+Devices: {room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24]}
+Executed Instructions: 94
+
+Optimized Execution:
+Output: [40, 3]
+Devices: {room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24]}
+Executed Instructions: 90
+Original Validation: PASS
+Optimized Validation: PASS
+Execution Equivalence: PASS
+
+Test Status: PASS
+
+========================================
+Test Case: 3
+File: testcases/valid/semantic_valid.home
+Input Values: []
+
+SOURCE PROGRAM
+device light room_light;
+device fan room_fan;
+device ac room_ac;
+
+int temperature = 32;
+int speed = 20 * 2;
+float humidity = 65.5;
+bool motion = true;
+
+if (temperature > 30) {
+
+    int cooling = 24;
+
+    turn_on(room_fan);
+    set_speed(room_fan, speed);
+
+    turn_on(room_ac);
+    set_temp(room_ac, cooling);
+}
+
+if (motion == true) {
+    turn_on(room_light);
+}
+
+int counter = 0;
+
+while (counter < 3) {
+    counter = counter + 1;
+}
+
+print(speed);
+print(counter);
+
+Expected Output: [40, 3]
+Expected Devices: {room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24]}
+
+Unoptimized Execution:
+Output: [40, 3]
+Devices: {room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24]}
+Executed Instructions: 95
+
+Optimized Execution:
+Output: [40, 3]
+Devices: {room_light=DeviceState[name=room_light, type=light, on=true, speed=0, temperature=24], room_fan=DeviceState[name=room_fan, type=fan, on=true, speed=40, temperature=24], room_ac=DeviceState[name=room_ac, type=ac, on=true, speed=0, temperature=24]}
+Executed Instructions: 91
+Original Validation: PASS
+Optimized Validation: PASS
+Execution Equivalence: PASS
+
+Test Status: PASS
+
+========================================
+Test Case: 4
+File: testcases/valid/optimizer_valid.home
+Input Values: [55]
+
+SOURCE PROGRAM
+
+// Constant Folding
+
+int speed = 20 * 2;
+
+// Constant Propagation
+
+int increased_speed = speed + 2;
+
+// Algebraic Simplification
+
+int input_speed = 0;
+
+read(input_speed);
+
+int result1 = input_speed + 0;
+int result2 = input_speed * 1;
+int result3 = input_speed / 1;
+
+print(speed);
+print(increased_speed);
+print(result1);
+print(result2);
+print(result3);
+
+
+Expected Output: [40, 42, 55, 55, 55]
+Expected Devices: {}
+
+Unoptimized Execution:
+Output: [40, 42, 55, 55, 55]
+Devices: {}
+Executed Instructions: 45
+
+Optimized Execution:
+Output: [40, 42, 55, 55, 55]
+Devices: {}
+Executed Instructions: 35
+Original Validation: PASS
+Optimized Validation: PASS
+Execution Equivalence: PASS
+
+Test Status: PASS
+
+========================================
+Test Case: 5
+File: testcases/valid/final_valid.home
+Input Values: []
+
+SOURCE PROGRAM
+device light hall_light;
+device fan hall_fan;
+device ac hall_ac;
+
+int x = 5;
+float temperature = 23.5;
+bool motion = true;
+
+if (motion) {
+    int x = 8;
+    print(x);
+
+    turn_on(hall_fan);
+    set_speed(hall_fan, 75);
+
+    turn_on(hall_ac);
+    set_temp(hall_ac, 18);
+}
+
+turn_off(hall_light);
+
+print(x);
+print(temperature);
+print(false && (10 / 0 > 1));
+print(true || (10 / 0 > 1));
+
+Expected Output: [8, 5, 23.5, false, true]
+Expected Devices: {hall_light=DeviceState[name=hall_light, type=light, on=false, speed=0, temperature=24], hall_fan=DeviceState[name=hall_fan, type=fan, on=true, speed=75, temperature=24], hall_ac=DeviceState[name=hall_ac, type=ac, on=true, speed=0, temperature=18]}
+
+Unoptimized Execution:
+Output: [8, 5, 23.5, false, true]
+Devices: {hall_light=DeviceState[name=hall_light, type=light, on=false, speed=0, temperature=24], hall_fan=DeviceState[name=hall_fan, type=fan, on=true, speed=75, temperature=24], hall_ac=DeviceState[name=hall_ac, type=ac, on=true, speed=0, temperature=18]}
+Executed Instructions: 43
+
+Optimized Execution:
+Output: [8, 5, 23.5, false, true]
+Devices: {hall_light=DeviceState[name=hall_light, type=light, on=false, speed=0, temperature=24], hall_fan=DeviceState[name=hall_fan, type=fan, on=true, speed=75, temperature=24], hall_ac=DeviceState[name=hall_ac, type=ac, on=true, speed=0, temperature=18]}
+Executed Instructions: 43
+Original Validation: PASS
+Optimized Validation: PASS
+Execution Equivalence: PASS
+
+Test Status: PASS
+
+========================================
+Test Case: 6
+File: testcases/invalid/lexer_invalid.home
+Input Values: []
+
+SOURCE PROGRAM
+int temperature = 32;
+int speed = 20 @ 2;
+print(speed);
+
+Expected Error Type: Lexical Error
+Expected Error Message: Invalid character
+
+Unoptimized Execution:
+Lexical Error at Line 2, Column 16: Invalid character: @
+
+Optimized Execution:
+Lexical Error at Line 2, Column 16: Invalid character: @
+
+Test Status: PASS
+
+========================================
+Test Case: 7
+File: testcases/invalid/parser_invalid.home
+Input Values: []
+
+SOURCE PROGRAM
+int speed = 40
+print(speed);
+
+
+
+Expected Error Type: Syntax Error
+Expected Error Message: Expected ';'
+
+Unoptimized Execution:
+Syntax Error at Line 2, Column 1: Expected ';' after variable declaration. Found: 'print'
+
+Optimized Execution:
+Syntax Error at Line 2, Column 1: Expected ';' after variable declaration. Found: 'print'
+
+Test Status: PASS
+
+========================================
+Test Case: 8
+File: testcases/invalid/semantic_invalid_type.home
+Input Values: []
+
+SOURCE PROGRAM
+int speed = true;
+print(speed);
+
+
+Expected Error Type: Semantic Error
+Expected Error Message: Type mismatch
+
+Unoptimized Execution:
+Semantic Error at Line 1, Column 13: Type mismatch: cannot assign bool to int
+
+Optimized Execution:
+Semantic Error at Line 1, Column 13: Type mismatch: cannot assign bool to int
+
+Test Status: PASS
+
+========================================
+Test Case: 9
+File: testcases/invalid/semantic_invalid_scope.home
+Input Values: []
+
+SOURCE PROGRAM
+bool motion = true;
+
+if (motion == true) {
+    int speed = 40;
+}
+
+print(speed);
+
+Expected Error Type: Semantic Error
+Expected Error Message: Undeclared identifier
+
+Unoptimized Execution:
+Semantic Error at Line 7, Column 7: Undeclared identifier 'speed'
+
+Optimized Execution:
+Semantic Error at Line 7, Column 7: Undeclared identifier 'speed'
+
+Test Status: PASS
+
+========================================
+Test Case: 10
+File: testcases/invalid/semantic_invalid_device.home
+Input Values: []
+
+SOURCE PROGRAM
+device light room_light;
+
+turn_on(room_light);
+set_speed(room_light, 40);
+
+Expected Error Type: Semantic Error
+Expected Error Message: requires a fan device
+
+Unoptimized Execution:
+Semantic Error at Line 4, Column 11: set_speed requires a fan device
+
+Optimized Execution:
+Semantic Error at Line 4, Column 11: set_speed requires a fan device
+
+Test Status: PASS
+
+========================================
+Test Case: 11
+File: testcases/invalid/semantic_invalid_duplicate.home
+Input Values: []
+
+SOURCE PROGRAM
+int temperature = 32;
+int temperature = 40;
+
+print(temperature);
+
+Expected Error Type: Semantic Error
+Expected Error Message: Duplicate declaration
+
+Unoptimized Execution:
+Semantic Error at Line 2, Column 5: Duplicate declaration of 'temperature'
+
+Optimized Execution:
+Semantic Error at Line 2, Column 5: Duplicate declaration of 'temperature'
+
+Test Status: PASS
+
+========================================
+Test Case: 12
+File: testcases/invalid/semantic_invalid_range.home
+Input Values: []
+
+SOURCE PROGRAM
+device fan room_fan;
+
+turn_on(room_fan);
+set_speed(room_fan, 150);
+
+Expected Error Type: Semantic Error
+Expected Error Message: value must be between
+
+Unoptimized Execution:
+Semantic Error at Line 4, Column 21: set_speed value must be between 0 and 100
+
+Optimized Execution:
+Semantic Error at Line 4, Column 21: set_speed value must be between 0 and 100
+
+Test Status: PASS
+
+========================================
+Test Case: 13
+File: testcases/invalid/runtime_invalid_speed.home
+Input Values: [150]
+
+SOURCE PROGRAM
+device fan room_fan;
+
+int speed = 0;
+read(speed);
+
+turn_on(room_fan);
+set_speed(room_fan, speed);
+
+Expected Error Type: Runtime Error
+Expected Error Message: Fan speed must be between 0 and 100
+
+Unoptimized Execution:
+Runtime Error: Fan speed must be between 0 and 100
+
+Optimized Execution:
+Runtime Error: Fan speed must be between 0 and 100
+
+Test Status: PASS
+
+========================================
+Test Case: 14
+File: testcases/invalid/runtime_invalid_division.home
+Input Values: [0]
+
+SOURCE PROGRAM
+int numerator = 100;
+int denominator = 1;
+
+read(denominator);
+
+int result = numerator / denominator;
+
+print(result);
+
+Expected Error Type: Runtime Error
+Expected Error Message: Division by zero
+
+Unoptimized Execution:
+Runtime Error: Division by zero
+
+Optimized Execution:
+Runtime Error: Division by zero
+
+Test Status: PASS
+
+========================================
+FINAL TEST SUMMARY
+========================================
+Total Test Cases: 14
+Valid Test Cases Passed: 5/5
+Invalid Test Cases Passed: 9/9
+Total Passed: 14
+Total Failed: 0
+Success Rate: 100.00%
